@@ -257,7 +257,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="deferred-section px-6 py-24 text-center">
+      <section id="contact" className="px-6 py-24 text-center">
         <div className="mx-auto max-w-3xl rounded-[28px] border border-zinc-800 bg-white px-6 py-12 text-black shadow-2xl shadow-black/30 md:px-10">
           <h2 className="flex items-center justify-center gap-3 text-3xl font-semibold md:gap-4 md:text-4xl">
             <Image
