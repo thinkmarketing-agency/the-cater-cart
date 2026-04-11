@@ -6,9 +6,19 @@ import { ContactCardPopup } from "@/components/contact-card-popup";
 import { HeroSlideshow } from "@/components/hero-slideshow";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import corporateServiceImage from "@/public/assets/images/cater-cart-39.jpg";
+import customMenuImage from "@/public/assets/images/cater-cart-41.jpg";
+import eventPreviewFour from "@/public/assets/images/cater-cart-43.jpg";
+import heroPreviewOne from "@/public/assets/images/cater-cart-1.jpg";
+import eventPreviewThree from "@/public/assets/images/cater-cart-17.jpg";
+import privateEventsImage from "@/public/assets/images/cater-cart-23.jpg";
+import eventPreviewFive from "@/public/assets/images/cater-cart-24.jpg";
+import eventPreviewSix from "@/public/assets/images/cater-cart-31.jpg";
+import eventPreviewSeven from "@/public/assets/images/cater-cart-49.jpg";
+import weddingServiceImage from "@/public/assets/images/cater-cart-20.jpg";
 
 export const metadata: Metadata = {
-  title: "Cater Cart | Custom Catering in Bend, Oregon",
+  title: "Custom Catering in Bend, Oregon",
   description:
     "Cater Cart provides custom catering for weddings, private events, and corporate gatherings in Bend, Oregon. Fresh, locally-inspired menus tailored to your event.",
   keywords: [
@@ -18,6 +28,16 @@ export const metadata: Metadata = {
     "private chef Bend",
     "Central Oregon catering",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Cater Cart | Custom Catering in Bend, Oregon",
+    description:
+      "Cater Cart provides custom catering for weddings, private events, and corporate gatherings in Bend, Oregon. Fresh, locally-inspired menus tailored to your event.",
+    url: "/",
+    images: ["/assets/images/cater-cart-49.jpg"],
+  },
 };
 
 const services = [
@@ -25,51 +45,51 @@ const services = [
     title: "Wedding Catering",
     description:
       "Refined wedding menus designed around your style, venue, and guest experience in Bend and across Central Oregon.",
-    image: "/assets/images/cater-cart-20.jpg",
+    image: weddingServiceImage,
   },
   {
     title: "Private Events",
     description:
       "Thoughtful catering for milestone dinners, birthdays, and celebrations with seasonal ingredients and attentive service.",
-    image: "/assets/images/cater-cart-23.jpg",
+    image: privateEventsImage,
   },
   {
     title: "Corporate Catering",
     description:
       "Reliable, elevated catering for business lunches, retreats, and company gatherings throughout Bend, Oregon.",
-    image: "/assets/images/cater-cart-39.jpg",
+    image: corporateServiceImage,
   },
   {
     title: "Custom Menus",
     description:
       "Every menu is built from scratch to match your event goals, dietary needs, and preferred service style.",
-    image: "/assets/images/cater-cart-41.jpg",
+    image: customMenuImage,
   },
 ];
 
 const galleryItems = [
   {
-    src: "/assets/images/cater-cart-17.jpg",
+    src: eventPreviewThree,
     alt: "Wedding catering setup in Bend Oregon",
   },
   {
-    src: "/assets/images/cater-cart-24.jpg",
+    src: eventPreviewFive,
     alt: "Corporate catering table in Central Oregon",
   },
   {
-    src: "/assets/images/cater-cart-31.jpg",
+    src: eventPreviewSix,
     alt: "Private event catering spread in Bend Oregon",
   },
   {
-    src: "/assets/images/cater-cart-43.jpg",
+    src: eventPreviewFour,
     alt: "Custom catered dinner event in Bend Oregon",
   },
   {
-    src: "/assets/images/cater-cart-1.jpg",
+    src: heroPreviewOne,
     alt: "Buffet service for an event in Bend Oregon",
   },
   {
-    src: "/assets/images/cater-cart-49.jpg",
+    src: eventPreviewSeven,
     alt: "Catered gathering in Central Oregon",
   },
 ];
@@ -119,7 +139,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="services" className="mx-auto max-w-6xl px-6 py-20">
+      <section id="services" className="deferred-section mx-auto max-w-6xl px-6 py-20">
         <h2 className="flex items-center justify-center gap-3 text-center text-3xl font-semibold text-white md:gap-4 md:text-4xl">
           <Image
             src="/assets/images/cater-cart-icon-white-clear.png"
@@ -145,10 +165,14 @@ export default function Home() {
               key={service.title}
               className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-sm shadow-black/30"
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center"
-                style={{ backgroundImage: `url(${service.image})` }}
-                aria-hidden="true"
+              <Image
+                src={service.image}
+                alt={service.title}
+                fill
+                placeholder="blur"
+                quality={86}
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/45 to-black/75" />
               <div className="relative min-h-[260px] p-6">
@@ -160,7 +184,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="about" className="border-y border-zinc-900 bg-zinc-950 px-6 py-20">
+      <section id="about" className="deferred-section border-y border-zinc-900 bg-zinc-950 px-6 py-20">
         <div className="mx-auto max-w-3xl text-center">
           <h2 className="flex items-center justify-center gap-3 text-3xl font-semibold text-white md:gap-4 md:text-4xl">
             <Image
@@ -189,7 +213,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="events" className="mx-auto max-w-6xl px-6 py-20">
+      <section id="events" className="deferred-section mx-auto max-w-6xl px-6 py-20">
         <h2 className="mb-12 flex items-center justify-center gap-3 text-center text-3xl font-semibold text-white md:gap-4 md:text-4xl">
           <Image
             src="/assets/images/cater-cart-icon-white-clear.png"
@@ -211,8 +235,15 @@ export default function Home() {
         </h2>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
           {galleryItems.map((item) => (
-            <figure key={item.src} className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
-              <img src={item.src} alt={item.alt} loading="lazy" className="h-48 w-full object-cover md:h-64" />
+            <figure key={item.alt} className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                placeholder="blur"
+                quality={84}
+                sizes="(min-width: 768px) 33vw, 50vw"
+                className="h-48 w-full object-cover md:h-64"
+              />
             </figure>
           ))}
         </div>
@@ -226,7 +257,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" className="px-6 py-24 text-center">
+      <section id="contact" className="deferred-section px-6 py-24 text-center">
         <div className="mx-auto max-w-3xl rounded-[28px] border border-zinc-800 bg-white px-6 py-12 text-black shadow-2xl shadow-black/30 md:px-10">
           <h2 className="flex items-center justify-center gap-3 text-3xl font-semibold md:gap-4 md:text-4xl">
             <Image

@@ -1,27 +1,31 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 const navLinks = [
   { href: "/#services", label: "Services" },
   { href: "/#about", label: "About" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/build-menu", label: "Build a Menu" },
   { href: "/#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <header className="sticky top-4 z-50 px-4 pt-4">
-      <div className="mx-auto max-w-6xl rounded-full border border-zinc-200/80 bg-white/95 shadow-2xl shadow-black/30 backdrop-blur">
-        <div className="flex items-center justify-between gap-4 px-4 py-3 md:px-6">
-          <Link href="/" aria-label="Cater Cart home" className="shrink-0">
+      <div className="mx-auto max-w-6xl rounded-[26px] border border-zinc-200/80 bg-white/95 shadow-2xl shadow-black/30 backdrop-blur">
+        <div className="flex items-center justify-between gap-3 px-4 py-3 md:px-6">
+          <Link href="/" aria-label="Cater Cart home" className="shrink-0" onClick={() => setMobileMenuOpen(false)}>
             <Image
               src="/assets/images/cater-cart-horizontal-clear.png"
               alt="Cater Cart logo"
               width={220}
               height={64}
               priority
-              className="h-auto w-[125px] md:w-[160px]"
+              className="h-auto w-[112px] md:w-[160px]"
             />
           </Link>
 
@@ -33,12 +37,54 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <Link
-            href="/build-menu"
-            className="rounded-full bg-black px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-white md:text-sm"
-          >
-            Build a Menu
-          </Link>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((open) => !open)}
+              className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition md:hidden ${
+                mobileMenuOpen
+                  ? "border-black bg-black text-white"
+                  : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100"
+              }`}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-site-menu"
+              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            >
+              <span className="inline-flex h-4 w-4 items-center justify-center text-xs leading-none">
+                {mobileMenuOpen ? "✕" : "☰"}
+              </span>
+              <span>{mobileMenuOpen ? "Close" : "Menu"}</span>
+            </button>
+
+            <Link
+              href="/build-menu"
+              className="rounded-full bg-black px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition hover:opacity-90 md:text-sm"
+            >
+              Build a Menu
+            </Link>
+          </div>
+        </div>
+
+        <div
+          id="mobile-site-menu"
+          className={`overflow-hidden transition-all duration-200 ease-out md:hidden ${
+            mobileMenuOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
+          }`}
+        >
+          <div className="border-t border-zinc-200 px-4 pb-4 pt-3">
+            <nav className="flex flex-col gap-2 text-sm text-zinc-800">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="rounded-xl px-3 py-2 transition hover:bg-zinc-100"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
       </div>
     </header>

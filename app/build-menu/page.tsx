@@ -6,9 +6,19 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
-  title: "Custom Menu Builder | Cater Cart",
+  title: "Custom Menu Builder",
   description:
     "Use Cater Cart’s custom menu builder to explore dishes, estimate pricing, and plan your Bend, Oregon event.",
+  alternates: {
+    canonical: "/build-menu",
+  },
+  openGraph: {
+    title: "Custom Menu Builder | Cater Cart",
+    description:
+      "Use Cater Cart’s custom menu builder to explore dishes, estimate pricing, and plan your Bend, Oregon event.",
+    url: "/build-menu",
+    images: ["/assets/images/cater-cart-41.jpg"],
+  },
 };
 
 export default function BuildMenuPage() {
