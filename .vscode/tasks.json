@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "next: dev",
+      "type": "shell",
+      "command": "npm run dev:clean",
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "owner": "custom",
+          "pattern": {
+            "regexp": "."
+          },
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "^>.*next dev",
+            "endsPattern": "ready - started server|Ready in"
+          }
+        }
+      ],
+      "group": "build"
+    }
+  ]
+}
