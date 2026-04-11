@@ -17,17 +17,39 @@ export function SiteHeader() {
   return (
     <header className="sticky top-4 z-50 px-4 pt-4">
       <div className="mx-auto max-w-6xl rounded-[26px] border border-zinc-200/80 bg-white/95 shadow-2xl shadow-black/30 backdrop-blur">
-        <div className="flex items-center justify-between gap-3 px-4 py-3 md:px-6">
-          <Link href="/" aria-label="Cater Cart home" className="shrink-0" onClick={() => setMobileMenuOpen(false)}>
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 md:flex md:justify-between md:gap-3 md:px-6">
+          <Link
+            href="/"
+            aria-label="Cater Cart home"
+            className="justify-self-start shrink-0"
+            onClick={() => setMobileMenuOpen(false)}
+          >
             <Image
               src="/assets/images/cater-cart-horizontal-clear.png"
               alt="Cater Cart logo"
               width={220}
               height={64}
               priority
-              className="h-auto w-[112px] md:w-[160px]"
+              className="h-auto w-[104px] md:w-[160px]"
             />
           </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className={`inline-flex h-9 w-9 items-center justify-center justify-self-center rounded-full border text-sm transition md:hidden ${
+              mobileMenuOpen
+                ? "border-black bg-black text-white"
+                : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100"
+            }`}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-site-menu"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            <span className="inline-flex h-4 w-4 items-center justify-center leading-none">
+              {mobileMenuOpen ? "✕" : "☰"}
+            </span>
+          </button>
 
           <nav className="hidden items-center gap-6 text-sm text-zinc-800 md:flex">
             {navLinks.map((link) => (
@@ -37,28 +59,10 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((open) => !open)}
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] transition md:hidden ${
-                mobileMenuOpen
-                  ? "border-black bg-black text-white"
-                  : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100"
-              }`}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-site-menu"
-              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-            >
-              <span className="inline-flex h-4 w-4 items-center justify-center text-xs leading-none">
-                {mobileMenuOpen ? "✕" : "☰"}
-              </span>
-              <span>{mobileMenuOpen ? "Close" : "Menu"}</span>
-            </button>
-
+          <div className="justify-self-end">
             <Link
               href="/build-menu"
-              className="rounded-full bg-black px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-white transition hover:opacity-90 md:text-sm"
+              className="rounded-full bg-black px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition hover:opacity-90 sm:px-4 sm:text-[11px] md:text-sm"
             >
               Build a Menu
             </Link>
