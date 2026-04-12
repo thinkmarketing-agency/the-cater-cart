@@ -1,159 +1,90 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { MenuItem, ServiceStyle, EventType } from "@/app/api/menu/route";
 
-type MenuItem = {
-  id: string;
-  name: string;
-  category: string;
-  description: string;
-  pricePerPerson: number;
-  tags: string[];
-};
+// Hardcoded fallbacks — used when Google Sheets has no active items
 
-const categories = ["All", "Appetizers", "Salads", "Entrées", "Sides", "Desserts", "Beverages"];
-
-const menuItems: MenuItem[] = [
-  {
-    id: "burrata-crostini",
-    name: "Burrata Crostini",
-    category: "Appetizers",
-    description: "Grilled bread, local tomatoes, basil oil, and whipped burrata.",
-    pricePerPerson: 8,
-    tags: ["Vegetarian", "Popular"],
-  },
-  {
-    id: "bacon-dates",
-    name: "Bacon-Wrapped Dates",
-    category: "Appetizers",
-    description: "Sweet Medjool dates stuffed with chèvre and finished crisp.",
-    pricePerPerson: 7,
-    tags: ["Gluten-Free"],
-  },
-  {
-    id: "little-gem-caesar",
-    name: "Little Gem Caesar",
-    category: "Salads",
-    description: "Parmesan, crispy breadcrumbs, lemon, and house caesar dressing.",
-    pricePerPerson: 5,
-    tags: ["Classic"],
-  },
-  {
-    id: "strawberry-arugula",
-    name: "Strawberry Arugula Salad",
-    category: "Salads",
-    description: "Seasonal berries, goat cheese, candied pecans, champagne vinaigrette.",
-    pricePerPerson: 6,
-    tags: ["Vegetarian", "Seasonal"],
-  },
-  {
-    id: "wild-salmon",
-    name: "Wild Salmon",
-    category: "Entrées",
-    description: "Roasted salmon with lemon herb butter and a bright spring finish.",
-    pricePerPerson: 19,
-    tags: ["Gluten-Free", "Popular"],
-  },
-  {
-    id: "rosemary-chicken",
-    name: "Rosemary Chicken",
-    category: "Entrées",
-    description: "Herb-marinated chicken breast with white wine pan sauce.",
-    pricePerPerson: 17,
-    tags: ["Crowd Favorite"],
-  },
-  {
-    id: "braised-short-rib",
-    name: "Braised Short Rib",
-    category: "Entrées",
-    description: "Slow-braised beef with red wine reduction for more elevated events.",
-    pricePerPerson: 22,
-    tags: ["Premium"],
-  },
-  {
-    id: "vegetable-risotto",
-    name: "Spring Vegetable Risotto",
-    category: "Entrées",
-    description: "Creamy risotto with asparagus, peas, parmesan, and herbs.",
-    pricePerPerson: 15,
-    tags: ["Vegetarian"],
-  },
-  {
-    id: "fingerling-potatoes",
-    name: "Herb Fingerling Potatoes",
-    category: "Sides",
-    description: "Roasted fingerlings tossed with sea salt, olive oil, and herbs.",
-    pricePerPerson: 4,
-    tags: ["Vegan", "Gluten-Free"],
-  },
-  {
-    id: "charred-vegetables",
-    name: "Charred Seasonal Vegetables",
-    category: "Sides",
-    description: "A colorful mix of market vegetables with citrus and herbs.",
-    pricePerPerson: 5,
-    tags: ["Vegan", "Seasonal"],
-  },
-  {
-    id: "berry-shortcake",
-    name: "Berry Shortcake Cups",
-    category: "Desserts",
-    description: "Layered whipped cream, vanilla cake, and fresh berries.",
-    pricePerPerson: 6,
-    tags: ["Popular"],
-  },
-  {
-    id: "flourless-torte",
-    name: "Flourless Chocolate Torte",
-    category: "Desserts",
-    description: "Rich chocolate torte with whipped cream and berry garnish.",
-    pricePerPerson: 7,
-    tags: ["Gluten-Free"],
-  },
-  {
-    id: "lemonade-tea",
-    name: "Signature Lemonade + Iced Tea",
-    category: "Beverages",
-    description: "Fresh-batched nonalcoholic beverage station for guests.",
-    pricePerPerson: 3,
-    tags: ["Refreshment"],
-  },
+const FALLBACK_MENU_ITEMS: MenuItem[] = [
+  { id: "burrata-crostini", name: "Burrata Crostini", category: "Appetizers", description: "Grilled bread, local tomatoes, basil oil, and whipped burrata.", pricePerPerson: 8, tags: ["Vegetarian", "Popular"] },
+  { id: "bacon-dates", name: "Bacon-Wrapped Dates", category: "Appetizers", description: "Sweet Medjool dates stuffed with chèvre and finished crisp.", pricePerPerson: 7, tags: ["Gluten-Free"] },
+  { id: "little-gem-caesar", name: "Little Gem Caesar", category: "Salads", description: "Parmesan, crispy breadcrumbs, lemon, and house caesar dressing.", pricePerPerson: 5, tags: ["Classic"] },
+  { id: "strawberry-arugula", name: "Strawberry Arugula Salad", category: "Salads", description: "Seasonal berries, goat cheese, candied pecans, champagne vinaigrette.", pricePerPerson: 6, tags: ["Vegetarian", "Seasonal"] },
+  { id: "wild-salmon", name: "Wild Salmon", category: "Entrées", description: "Roasted salmon with lemon herb butter and a bright spring finish.", pricePerPerson: 19, tags: ["Gluten-Free", "Popular"] },
+  { id: "rosemary-chicken", name: "Rosemary Chicken", category: "Entrées", description: "Herb-marinated chicken breast with white wine pan sauce.", pricePerPerson: 17, tags: ["Crowd Favorite"] },
+  { id: "braised-short-rib", name: "Braised Short Rib", category: "Entrées", description: "Slow-braised beef with red wine reduction for more elevated events.", pricePerPerson: 22, tags: ["Premium"] },
+  { id: "vegetable-risotto", name: "Spring Vegetable Risotto", category: "Entrées", description: "Creamy risotto with asparagus, peas, parmesan, and herbs.", pricePerPerson: 15, tags: ["Vegetarian"] },
+  { id: "fingerling-potatoes", name: "Herb Fingerling Potatoes", category: "Sides", description: "Roasted fingerlings tossed with sea salt, olive oil, and herbs.", pricePerPerson: 4, tags: ["Vegan", "Gluten-Free"] },
+  { id: "charred-vegetables", name: "Charred Seasonal Vegetables", category: "Sides", description: "A colorful mix of market vegetables with citrus and herbs.", pricePerPerson: 5, tags: ["Vegan", "Seasonal"] },
+  { id: "berry-shortcake", name: "Berry Shortcake Cups", category: "Desserts", description: "Layered whipped cream, vanilla cake, and fresh berries.", pricePerPerson: 6, tags: ["Popular"] },
+  { id: "flourless-torte", name: "Flourless Chocolate Torte", category: "Desserts", description: "Rich chocolate torte with whipped cream and berry garnish.", pricePerPerson: 7, tags: ["Gluten-Free"] },
+  { id: "lemonade-tea", name: "Signature Lemonade + Iced Tea", category: "Beverages", description: "Fresh-batched nonalcoholic beverage station for guests.", pricePerPerson: 3, tags: ["Refreshment"] },
 ];
 
-const currency = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 0,
-});
+const FALLBACK_SERVICE_STYLES: ServiceStyle[] = [
+  { id: "buffet", label: "Buffet", priceModifier: 0, modifierType: "flat" },
+  { id: "family-style", label: "Family Style", priceModifier: 0, modifierType: "flat" },
+  { id: "plated", label: "Plated Dinner", priceModifier: 0, modifierType: "flat" },
+  { id: "passed", label: "Passed Appetizers", priceModifier: 0, modifierType: "flat" },
+];
 
-export function MenuBuilderDemo() {
+const FALLBACK_EVENT_TYPES: EventType[] = [
+  { label: "Wedding" },
+  { label: "Private Event" },
+  { label: "Corporate Gathering" },
+  { label: "Rehearsal Dinner" },
+];
+
+const FALLBACK_SELECTED = ["burrata-crostini", "little-gem-caesar", "wild-salmon", "fingerling-potatoes", "berry-shortcake"];
+
+const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
+function capitalize(s: string) {
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+type Props = {
+  menuItems?: MenuItem[];
+  serviceStyles?: ServiceStyle[];
+  eventTypes?: EventType[];
+};
+
+export function MenuBuilderDemo({ menuItems: propItems, serviceStyles: propStyles, eventTypes: propEventTypes }: Props) {
+  const menuItems = propItems && propItems.length > 0 ? propItems : FALLBACK_MENU_ITEMS;
+  const serviceStyles = propStyles && propStyles.length > 0 ? propStyles : FALLBACK_SERVICE_STYLES;
+  const eventTypes = propEventTypes && propEventTypes.length > 0 ? propEventTypes : FALLBACK_EVENT_TYPES;
+
+  const usingLiveData = Boolean(propItems && propItems.length > 0);
+
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(menuItems.map((i) => capitalize(i.category))));
+    return ["All", ...unique];
+  }, [menuItems]);
+
+  const defaultSelected = useMemo(
+    () => (usingLiveData ? menuItems.slice(0, 3).map((i) => i.id) : FALLBACK_SELECTED),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+
   const [guestCount, setGuestCount] = useState(55);
-  const [eventType, setEventType] = useState("Wedding");
-  const [serviceStyle, setServiceStyle] = useState("Buffet");
+  const [eventType, setEventType] = useState(() => eventTypes[0]?.label ?? "Wedding");
+  const [serviceStyle, setServiceStyle] = useState(() => serviceStyles[0]?.label ?? "Buffet");
   const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedItems, setSelectedItems] = useState<string[]>([
-    "burrata-crostini",
-    "little-gem-caesar",
-    "wild-salmon",
-    "fingerling-potatoes",
-    "berry-shortcake",
-  ]);
+  const [selectedItems, setSelectedItems] = useState<string[]>(defaultSelected);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const filteredItems = useMemo(() => {
-    if (activeCategory === "All") {
-      return menuItems;
-    }
-
-    return menuItems.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+    if (activeCategory === "All") return menuItems;
+    return menuItems.filter((item) => capitalize(item.category) === activeCategory);
+  }, [activeCategory, menuItems]);
 
   const selectedMenuItems = useMemo(
     () => menuItems.filter((item) => selectedItems.includes(item.id)),
-    [selectedItems],
+    [selectedItems, menuItems],
   );
 
   const totalPerPerson = selectedMenuItems.reduce((sum, item) => sum + item.pricePerPerson, 0);
@@ -168,10 +99,10 @@ export function MenuBuilderDemo() {
 
   const resetBuilder = () => {
     setGuestCount(55);
-    setEventType("Wedding");
-    setServiceStyle("Buffet");
+    setEventType(eventTypes[0]?.label ?? "Wedding");
+    setServiceStyle(serviceStyles[0]?.label ?? "Buffet");
     setActiveCategory("All");
-    setSelectedItems(["burrata-crostini", "little-gem-caesar", "wild-salmon", "fingerling-potatoes", "berry-shortcake"]);
+    setSelectedItems(defaultSelected);
     setName("");
     setEmail("");
     setNotes("");
@@ -189,7 +120,9 @@ export function MenuBuilderDemo() {
         <section className="rounded-[28px] border border-zinc-800 bg-zinc-950 p-6 shadow-2xl shadow-black/30 md:p-8">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">Demo Builder</p>
+              <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">
+                {usingLiveData ? "Live Menu Builder" : "Demo Builder"}
+              </p>
               <h2 className="mt-2 text-3xl text-white">Plan Your Event Menu</h2>
             </div>
             <button
@@ -226,10 +159,9 @@ export function MenuBuilderDemo() {
                 }}
                 className="w-full rounded-xl border border-zinc-700 bg-black px-4 py-3 text-white outline-none"
               >
-                <option>Wedding</option>
-                <option>Private Event</option>
-                <option>Corporate Gathering</option>
-                <option>Rehearsal Dinner</option>
+                {eventTypes.map((et) => (
+                  <option key={et.label}>{et.label}</option>
+                ))}
               </select>
             </label>
 
@@ -243,10 +175,9 @@ export function MenuBuilderDemo() {
                 }}
                 className="w-full rounded-xl border border-zinc-700 bg-black px-4 py-3 text-white outline-none"
               >
-                <option>Buffet</option>
-                <option>Family Style</option>
-                <option>Plated Dinner</option>
-                <option>Passed Appetizers</option>
+                {serviceStyles.map((ss) => (
+                  <option key={ss.id}>{ss.label}</option>
+                ))}
               </select>
             </label>
           </div>
@@ -401,15 +332,17 @@ export function MenuBuilderDemo() {
           </form>
 
           <p className="mt-3 text-xs leading-relaxed text-zinc-500">
-            Demo mode only: this preview does not send anything yet. It shows how the interactive builder can behave
-            once connected to your live Google Sheet menu.
+            {usingLiveData
+              ? "This preview shows your live menu. Submitting will open a quote inquiry with Cater Cart."
+              : "Demo mode only: this preview does not send anything yet. It shows how the interactive builder can behave once connected to your live Google Sheet menu."}
           </p>
 
           {submitted ? (
             <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
               <p className="font-semibold">Draft menu ready to send.</p>
               <p className="mt-1">
-                When the backend is connected, this will send {name || "your"} custom menu for {Math.max(guestCount || 0, 1)} guests to the Cater Cart owner.
+                When the backend is connected, this will send {name || "your"} custom menu for{" "}
+                {Math.max(guestCount || 0, 1)} guests to the Cater Cart owner.
               </p>
             </div>
           ) : null}
