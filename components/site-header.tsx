@@ -8,6 +8,7 @@ const navLinks = [
   { href: "/#services", label: "Services" },
   { href: "/#about", label: "About" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/menus", label: "Menus" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -15,7 +16,7 @@ export function SiteHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-4 z-50 px-4 pt-4">
+    <header className="px-4 pt-4">
       <div className="mx-auto max-w-6xl rounded-[26px] border border-zinc-200/80 bg-white/95 shadow-2xl shadow-black/30 backdrop-blur">
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 md:flex md:justify-between md:gap-3 md:px-6">
           <Link
@@ -51,7 +52,7 @@ export function SiteHeader() {
             </span>
           </button>
 
-          <nav className="hidden items-center gap-6 text-sm text-zinc-800 md:flex">
+          <nav className="hidden items-center gap-6 text-sm text-zinc-800 md:flex md:text-[1.6rem]">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} className="hover:opacity-70">
                 {link.label}

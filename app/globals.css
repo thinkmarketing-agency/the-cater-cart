@@ -37,3 +37,14 @@ a {
     contain-intrinsic-size: 1px 900px;
   }
 }
+
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

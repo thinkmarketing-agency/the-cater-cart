@@ -32,7 +32,7 @@ const photoFiles = [
   "cater-cart-36.jpg",
   "cater-cart-14.jpg",
   "cater-cart-31.jpg",
-  "cater-catr-21.jpg",
+  "cater-cart-21.jpg",
   "cater-cart-7.jpg",
   "cater-cart-45.jpg",
   "cater-cart-12.jpg",
@@ -91,18 +91,18 @@ export default function GalleryPage() {
               src="/assets/images/cater-cart-icon-white-clear.png"
               alt=""
               aria-hidden="true"
-              width={36}
-              height={36}
-              className="h-6 w-6 md:h-9 md:w-9"
+              width={49}
+              height={49}
+              className="h-[2.05rem] w-[2.05rem] md:h-[3.05rem] md:w-[3.05rem]"
             />
             <span>Cater Cart Gallery</span>
             <Image
               src="/assets/images/cater-cart-icon-white-clear.png"
               alt=""
               aria-hidden="true"
-              width={36}
-              height={36}
-              className="h-6 w-6 md:h-9 md:w-9"
+              width={49}
+              height={49}
+              className="h-[2.05rem] w-[2.05rem] md:h-[3.05rem] md:w-[3.05rem]"
             />
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-300 md:text-xl">

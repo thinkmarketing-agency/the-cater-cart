@@ -3,7 +3,15 @@
 import Image from "next/image";
 import { useState } from "react";
 
-export function ContactCardPopup() {
+type ContactCardPopupProps = {
+  buttonLabel?: string;
+  buttonClassName?: string;
+};
+
+export function ContactCardPopup({
+  buttonLabel = "Get in Touch",
+  buttonClassName,
+}: ContactCardPopupProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -11,9 +19,12 @@ export function ContactCardPopup() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="mt-6 inline-flex rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+        className={
+          buttonClassName ??
+          "mt-6 inline-flex rounded-full bg-black px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+        }
       >
-        Get in Touch
+        {buttonLabel}
       </button>
 
       {isOpen ? (

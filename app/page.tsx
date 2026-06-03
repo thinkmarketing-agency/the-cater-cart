@@ -109,9 +109,9 @@ export default function Home() {
               src="/assets/images/cater-cart-icon-white-clear.png"
               alt=""
               aria-hidden="true"
-              width={36}
-              height={36}
-              className="h-6 w-6 md:h-9 md:w-9"
+              width={49}
+              height={49}
+              className="h-[2.05rem] w-[2.05rem] md:h-[3.05rem] md:w-[3.05rem]"
             />
             <span>
               Custom Catering
@@ -122,9 +122,9 @@ export default function Home() {
               src="/assets/images/cater-cart-icon-white-clear.png"
               alt=""
               aria-hidden="true"
-              width={36}
-              height={36}
-              className="h-6 w-6 md:h-9 md:w-9"
+              width={49}
+              height={49}
+              className="h-[2.05rem] w-[2.05rem] md:h-[3.05rem] md:w-[3.05rem]"
             />
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-200 md:text-xl">
@@ -145,18 +145,18 @@ export default function Home() {
             src="/assets/images/cater-cart-icon-white-clear.png"
             alt=""
             aria-hidden="true"
-            width={28}
-            height={28}
-            className="h-5 w-5 md:h-7 md:w-7"
+            width={38}
+            height={38}
+            className="h-[1.7rem] w-[1.7rem] md:h-[2.35rem] md:w-[2.35rem]"
           />
           <span>Catering Services</span>
           <Image
             src="/assets/images/cater-cart-icon-white-clear.png"
             alt=""
             aria-hidden="true"
-            width={28}
-            height={28}
-            className="h-5 w-5 md:h-7 md:w-7"
+            width={38}
+            height={38}
+            className="h-[1.7rem] w-[1.7rem] md:h-[2.35rem] md:w-[2.35rem]"
           />
         </h2>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -191,18 +191,18 @@ export default function Home() {
               src="/assets/images/cater-cart-icon-white-clear.png"
               alt=""
               aria-hidden="true"
-              width={28}
-              height={28}
-              className="h-5 w-5 md:h-7 md:w-7"
+              width={38}
+              height={38}
+              className="h-[1.7rem] w-[1.7rem] md:h-[2.35rem] md:w-[2.35rem]"
             />
             <span>About Cater Cart</span>
             <Image
               src="/assets/images/cater-cart-icon-white-clear.png"
               alt=""
               aria-hidden="true"
-              width={28}
-              height={28}
-              className="h-5 w-5 md:h-7 md:w-7"
+              width={38}
+              height={38}
+              className="h-[1.7rem] w-[1.7rem] md:h-[2.35rem] md:w-[2.35rem]"
             />
           </h2>
           <p className="mt-6 text-lg text-zinc-300">
@@ -219,18 +219,18 @@ export default function Home() {
             src="/assets/images/cater-cart-icon-white-clear.png"
             alt=""
             aria-hidden="true"
-            width={28}
-            height={28}
-            className="h-5 w-5 md:h-7 md:w-7"
+            width={38}
+            height={38}
+            className="h-[1.7rem] w-[1.7rem] md:h-[2.35rem] md:w-[2.35rem]"
           />
           <span>Recent Events</span>
           <Image
             src="/assets/images/cater-cart-icon-white-clear.png"
             alt=""
             aria-hidden="true"
-            width={28}
-            height={28}
-            className="h-5 w-5 md:h-7 md:w-7"
+            width={38}
+            height={38}
+            className="h-[1.7rem] w-[1.7rem] md:h-[2.35rem] md:w-[2.35rem]"
           />
         </h2>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
@@ -264,18 +264,18 @@ export default function Home() {
               src="/assets/images/cater-cart-icon-grey-clear.png"
               alt=""
               aria-hidden="true"
-              width={28}
-              height={28}
-              className="h-5 w-5 md:h-7 md:w-7"
+              width={38}
+              height={38}
+              className="h-[1.7rem] w-[1.7rem] md:h-[2.35rem] md:w-[2.35rem]"
             />
             <span>Let&apos;s Plan Your Event</span>
             <Image
               src="/assets/images/cater-cart-icon-grey-clear.png"
               alt=""
               aria-hidden="true"
-              width={28}
-              height={28}
-              className="h-5 w-5 md:h-7 md:w-7"
+              width={38}
+              height={38}
+              className="h-[1.7rem] w-[1.7rem] md:h-[2.35rem] md:w-[2.35rem]"
             />
           </h2>
           <p className="mt-4 text-zinc-600">

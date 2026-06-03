@@ -1,51 +1,11 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 
-import { MenuBuilderDemo } from "@/components/menu-builder-demo";
+import { MenuBuilderDemo } from "../../components/menu-builder-demo";
+import { ContactCardPopup } from "@/components/contact-card-popup";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import type { MenuData } from "@/app/api/menu/route";
-
-const SHEET_ID = "1hMFzKkWic7U__ZJlN5WKC2F3VxQnWqs9pHVib2rulJ4";
-const BASE = `https://opensheet.elk.sh/${SHEET_ID}`;
-
-async function fetchMenuData(): Promise<MenuData> {
-  try {
-    const [rawItems, rawStyles, rawEvents] = await Promise.all([
-      fetch(`${BASE}/menu_items`, { next: { revalidate: 300 } }).then((r) => r.json()),
-      fetch(`${BASE}/service_styles`, { next: { revalidate: 300 } }).then((r) => r.json()),
-      fetch(`${BASE}/event_types`, { next: { revalidate: 300 } }).then((r) => r.json()),
-    ]);
-
-    const menuItems = (rawItems as Array<Record<string, string>>)
-      .filter((row) => row.active === "TRUE" && row.id && row.name)
-      .map((row) => ({
-        id: row.id,
-        name: row.name,
-        category: row.category,
-        description: row.description,
-        pricePerPerson: Number(row.price_per_person) || 0,
-        tags: row.tags ? row.tags.split(",").map((t) => t.trim()).filter(Boolean) : [],
-      }));
-
-    const serviceStyles = (rawStyles as Array<Record<string, string>>)
-      .filter((row) => row.active === "TRUE" && row.label)
-      .map((row, i) => ({
-        id: `style-${i}`,
-        label: row.label,
-        priceModifier: Number(row.price_modifier) || 0,
-        modifierType: (row.modifier_type === "per_person" ? "per_person" : "flat") as "flat" | "per_person",
-      }));
-
-    const eventTypes = (rawEvents as Array<Record<string, string>>)
-      .filter((row) => row.active === "TRUE" && row.label)
-      .map((row) => ({ label: row.label }));
-
-    return { menuItems, serviceStyles, eventTypes };
-  } catch {
-    return { menuItems: [], serviceStyles: [], eventTypes: [] };
-  }
-}
+import { sampleMenus } from "@/data/menus";
 
 export const metadata: Metadata = {
   title: "Custom Menu Builder",
@@ -64,8 +24,6 @@ export const metadata: Metadata = {
 };
 
 export default async function BuildMenuPage() {
-  const { menuItems, serviceStyles, eventTypes } = await fetchMenuData();
-
   return (
     <main className="min-h-screen bg-black text-white">
       <SiteHeader />
@@ -78,29 +36,33 @@ export default async function BuildMenuPage() {
               src="/assets/images/cater-cart-icon-white-clear.png"
               alt=""
               aria-hidden="true"
-              width={36}
-              height={36}
-              className="h-6 w-6 md:h-9 md:w-9"
+              width={49}
+              height={49}
+              className="h-[2.05rem] w-[2.05rem] md:h-[3.05rem] md:w-[3.05rem]"
             />
             <span>Custom Menu Builder</span>
             <Image
               src="/assets/images/cater-cart-icon-white-clear.png"
               alt=""
               aria-hidden="true"
-              width={36}
-              height={36}
-              className="h-6 w-6 md:h-9 md:w-9"
+              width={49}
+              height={49}
+              className="h-[2.05rem] w-[2.05rem] md:h-[3.05rem] md:w-[3.05rem]"
             />
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-zinc-300 md:text-xl">
-            Explore sample dishes, adjust guest count, build a draft menu, and preview a catering estimate — all with
-            the front-end experience working now.
+            Explore sample dishes, adjust guest count, build a draft menu, and preview a catering estimate. If
+            you&apos;re not sure what you want or need guidance, contact us and we&apos;ll help you plan the right menu.
           </p>
+          <ContactCardPopup
+            buttonLabel="Contact Us"
+            buttonClassName="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:opacity-90"
+          />
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-20">
-        <MenuBuilderDemo menuItems={menuItems} serviceStyles={serviceStyles} eventTypes={eventTypes} />
+        <MenuBuilderDemo menus={sampleMenus} />
       </section>
 
       <SiteFooter />

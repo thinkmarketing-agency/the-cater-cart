@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond } from "next/font/google";
-
-import { UnderConstructionNotice } from "@/components/under-construction-notice";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -131,7 +129,6 @@ export default function RootLayout({
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
-        <UnderConstructionNotice />
         {children}
       </body>
     </html>
