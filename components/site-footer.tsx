@@ -24,6 +24,21 @@ export function SiteFooter() {
             </a>
           </p>
         </div>
+        <a
+          href="https://thinkmarketingbend.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-zinc-400 transition hover:text-white focus-visible:text-white"
+        >
+          <span>Built by Think Marketing</span>
+          <Image
+            src="/assets/images/think-marketing-footer.png"
+            alt=""
+            width={96}
+            height={92}
+            className="h-5 w-5 object-contain"
+          />
+        </a>
       </div>
     </footer>
   );

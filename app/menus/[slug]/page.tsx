@@ -20,9 +20,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const menu = sampleMenus.find((m) => m.slug === slug);
   if (!menu) return {};
+  const name = [menu.title, menu.titleLine2].filter(Boolean).join(" ");
+  const pricing = menu.pricingType === "platter" ? "Prices vary by item and platter size."
+    : menu.pricePerPerson > 0 ? `Starting at $${menu.pricePerPerson} per person.`
+    : "Prices vary by selection.";
   return {
-    title: `${menu.title} Menu`,
-    description: `${menu.title} catering menu from Cater Cart in Bend, Oregon — $${menu.pricePerPerson} per person. Customizable for your event.`,
+    title: `${name} Menu`,
+    description: `Explore the ${name} catering menu from Cater Cart in Bend, Oregon. ${pricing}`,
     alternates: { canonical: `/menus/${menu.slug}` },
   };
 }

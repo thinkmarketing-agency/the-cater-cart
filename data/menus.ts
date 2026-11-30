@@ -1,12 +1,24 @@
+export type PlatterSize = "small" | "medium" | "large";
+export type PlatterPrices = Partial<Record<PlatterSize, number>>;
+export type PlatterServings = Partial<Record<PlatterSize, readonly [number, number]>>;
+
+const sideDishServings = { small: [10, 15], medium: [25, 30], large: [50, 60] } as const;
+
 export type MenuItemEntry = {
   name: string;
   description?: string;
   addon?: string;
+  upgradePerPerson?: number;
+  baseRatePerPerson?: number;
+  optionalUpgrade?: { label: string; pricePerPerson: number };
+  platterPrices?: PlatterPrices;
 };
 
 export type MenuSection = {
   heading: string;
   choiceNote?: string;
+  platterPrices?: PlatterPrices;
+  pricePerPerson?: number;
   items: MenuItemEntry[];
   flavors?: string[];
 };
@@ -21,6 +33,7 @@ export type SampleMenu = {
   pricingType: "per-person" | "platter";
   previewSections?: number;
   servingGuide?: string;
+  platterServings?: PlatterServings;
   sections: MenuSection[];
 };
 
@@ -124,6 +137,7 @@ export const sampleMenus: SampleMenu[] = [
             description:
               "grilled fish slab (steelhead preferred but limited due to availability) · lemon caper white wine sauce",
             addon: "+$3 per person",
+            upgradePerPerson: 3,
           },
         ],
       },
@@ -197,6 +211,7 @@ export const sampleMenus: SampleMenu[] = [
     pricePerPerson: 0,
     priceLabel: "Pricing varies by item",
     pricingType: "platter",
+    platterServings: sideDishServings,
     servingGuide: "Small 32 oz. Container (serves 10–15) · Medium 80 oz. Container (serves 25–30) · Large 160 oz. Container (serves 50–60)",
     sections: [
       {
@@ -205,18 +220,22 @@ export const sampleMenus: SampleMenu[] = [
           {
             name: "Creamy Pesto Pasta Salad",
             description: "Sm. $30 · Med. $70 · Lg. $125 · Pine Nut Pesto · Fresh Basil · Parmesan · Cherry Tomato · Toasted Pine Nut · Mini Penne",
+            platterPrices: { small: 30, medium: 70, large: 125 },
           },
           {
             name: "Antipasti Pasta Salad",
             description: "Sm. $25 · Med. $60 · Lg. $100 · Italian Vinaigrette · Sweet Pepper Drops · Parmesan · Olives · Farfalle · Green Onion",
+            platterPrices: { small: 25, medium: 60, large: 100 },
           },
           {
             name: "Spicy Orzo Pasta Salad",
-            description: "Sm. $20 · Med. $50 · Lg. $90 · Jalapeno Vinaigrette · Orzo · Red Peppers · Red Onion · Cilantro",
+            description: "Sm. $20 · Med. $50 · Lg. $90 · Jalapeño Vinaigrette · Orzo · Red Peppers · Red Onion · Cilantro",
+            platterPrices: { small: 20, medium: 50, large: 90 },
           },
           {
             name: "Lemon Capellini Pasta Salad",
             description: "Sm. $30 · Med. $70 · Lg. $125 · Lemon Caper Vinaigrette · Short Spaghetti · Capers · Fresh Tomato · Parmesan · Basil",
+            platterPrices: { small: 30, medium: 70, large: 125 },
           },
         ],
       },
@@ -226,10 +245,12 @@ export const sampleMenus: SampleMenu[] = [
           {
             name: "Classic Potato Salad",
             description: "Sm. $30 · Med. $70 · Lg. $125 · Red Potato · Aioli · Cheddar · Salt & Pepper · Green Onion",
+            platterPrices: { small: 30, medium: 70, large: 125 },
           },
           {
             name: "Loaded Potato Salad",
             description: "Sm. $35 · Med. $85 · Lg. $140 · Red Potato · Sour Cream · Bacon · Cheddar · Green Onion",
+            platterPrices: { small: 35, medium: 85, large: 140 },
           },
         ],
       },
@@ -237,16 +258,19 @@ export const sampleMenus: SampleMenu[] = [
         heading: "Vegetable & Grain Salads",
         items: [
           {
-            name: "Mediterranean Cous Cous",
-            description: "Sm. $35 · Med. $85 · Lg. $140 · Cous Cous · Mediterranean Vinaigrette · Feta · Golden Raisin",
+            name: "Mediterranean Couscous",
+            description: "Sm. $35 · Med. $85 · Lg. $140 · Couscous · Mediterranean Vinaigrette · Feta · Golden Raisin",
+            platterPrices: { small: 35, medium: 85, large: 140 },
           },
           {
             name: "Broccoli Salad",
             description: "Sm. $35 · Med. $85 · Lg. $140 · Fresh Broccoli · Sweet Creamy Vinaigrette · Dried Cranberries · Red Onion",
+            platterPrices: { small: 35, medium: 85, large: 140 },
           },
           {
             name: "Creamy Pea Salad",
             description: "Sm. $35 · Med. $85 · Lg. $140 · Green Peas · Cheddar Cheese · Red Onion · Bacon · Creamy Dressing",
+            platterPrices: { small: 35, medium: 85, large: 140 },
           },
         ],
       },
@@ -256,22 +280,27 @@ export const sampleMenus: SampleMenu[] = [
           {
             name: "Fruit Salad",
             description: "Sm. $50 · Med. $85 · Lg. $140 · Fresh Seasonal Fruit & Berries",
+            platterPrices: { small: 50, medium: 85, large: 140 },
           },
           {
             name: "Fancy Fruit Salad",
             description: "Sm. $60 · Med. $95 · Lg. $150 · Fresh Seasonal Fruit & Berries · Sweet Cream Dressing",
+            platterPrices: { small: 60, medium: 95, large: 150 },
           },
           {
             name: "Berry Salad",
             description: "Sm. $75 · Med. $105 · Lg. $160 · Seasonal Berry Only Mix",
+            platterPrices: { small: 75, medium: 105, large: 160 },
           },
           {
             name: "Fancy Berry Salad",
             description: "Sm. $85 · Med. $115 · Lg. $170 · Seasonal Berry Only Mix · Sweet Cream Dressing",
+            platterPrices: { small: 85, medium: 115, large: 170 },
           },
           {
             name: "Street Corn Salad",
             description: "Sm. $85 · Med. $115 · Lg. $170 · Yellow Corn · Cilantro · Red Onion",
+            platterPrices: { small: 85, medium: 115, large: 170 },
           },
         ],
       },
@@ -288,18 +317,20 @@ export const sampleMenus: SampleMenu[] = [
     sections: [
       {
         heading: "Canapé",
-        choiceNote: "$4 per person",
+        choiceNote: "$4 per serving",
+        pricePerPerson: 4,
         items: [
           { name: "Burrata · Basil Pesto · Tomato Chutney · Balsamic · Crostini" },
           { name: "Boursin Cheese · Tri Tip · Crostini" },
           { name: "Bacon Jam · Tomato Chutney · Butter Blue Cheese · Lettuce Cup" },
           { name: "Fruit Compote · Honey Cream Cheese · Fresh Mint or Basil" },
-          { name: "Gruyere Puffs · Smoked Salmon" },
+          { name: "Gruyère Puffs · Smoked Salmon" },
         ],
       },
       {
         heading: "Layered Salad Cups",
-        choiceNote: "$3 per person",
+        choiceNote: "$3 per serving",
+        pricePerPerson: 3,
         items: [
           { name: "Caesar Salad" },
           { name: "Pesto Pasta Salad" },
@@ -311,7 +342,8 @@ export const sampleMenus: SampleMenu[] = [
       },
       {
         heading: "Sliders",
-        choiceNote: "$7 per person",
+        choiceNote: "$7 per serving",
+        pricePerPerson: 7,
         items: [
           { name: "Shredded Tri Tip · White BBQ · Pickled Red Onion" },
           { name: "Pulled Pork · Coleslaw · BBQ Sauce" },
@@ -323,14 +355,16 @@ export const sampleMenus: SampleMenu[] = [
       },
       {
         heading: "Mille-Feuille",
-        choiceNote: "$4 per person",
+        choiceNote: "$4 per serving",
+        pricePerPerson: 4,
         items: [
           { name: "Smoked Salmon · Herb Cream Cheese · Chives" },
         ],
       },
       {
         heading: "Stuffed Peppers",
-        choiceNote: "$4 per person",
+        choiceNote: "$4 per serving",
+        pricePerPerson: 4,
         items: [
           { name: "Jalapeño Poppers" },
           { name: "Mini Peppers · Pepper Jelly Cream Cheese" },
@@ -338,14 +372,16 @@ export const sampleMenus: SampleMenu[] = [
       },
       {
         heading: "Bacon Wrapped Asparagus",
-        choiceNote: "$5 per person",
+        choiceNote: "$5 per serving",
+        pricePerPerson: 5,
         items: [
           { name: "Hollandaise Aioli · Bang Sauce · Toasted Sesame" },
         ],
       },
       {
         heading: "Seafood",
-        choiceNote: "$5 per person",
+        choiceNote: "$5 per serving",
+        pricePerPerson: 5,
         items: [
           { name: "Crab Cakes · Lemon Aioli" },
           { name: "Salmon Cakes · Hollandaise Sauce" },
@@ -354,7 +390,8 @@ export const sampleMenus: SampleMenu[] = [
       },
       {
         heading: "Stuffed Mushrooms",
-        choiceNote: "$4 per person",
+        choiceNote: "$4 per serving",
+        pricePerPerson: 4,
         items: [
           { name: "Spinach · Cream Cheese · Peppers · Parmesan" },
           { name: "Sausage · Spinach · Cream Cheese · Peppers · Parmesan" },
@@ -364,7 +401,8 @@ export const sampleMenus: SampleMenu[] = [
       },
       {
         heading: "Skewers",
-        choiceNote: "$3 per person",
+        choiceNote: "$3 per serving",
+        pricePerPerson: 3,
         items: [
           { name: "Tomato Bocconcini Skewers" },
           { name: "Fresh Fruit Skewers" },
@@ -372,7 +410,8 @@ export const sampleMenus: SampleMenu[] = [
       },
       {
         heading: "Meat Skewers",
-        choiceNote: "$5 per person",
+        choiceNote: "$5 per serving",
+        pricePerPerson: 5,
         items: [
           { name: "Tequila Lime Shrimp Skewers" },
           { name: "Tri Tip · Chimichurri · Sweet Drop Pepper" },
@@ -382,7 +421,8 @@ export const sampleMenus: SampleMenu[] = [
       },
       {
         heading: "Mac & Cheese Cups",
-        choiceNote: "$3 per person",
+        choiceNote: "$3 per serving",
+        pricePerPerson: 3,
         items: [
           { name: "Classic · Herb Panko Topping" },
           { name: "Sweet Chili Mac · Mama Lil Peppers" },
@@ -391,14 +431,16 @@ export const sampleMenus: SampleMenu[] = [
       },
       {
         heading: "Crepes",
-        choiceNote: "$5 per person",
+        choiceNote: "$5 per serving",
+        pricePerPerson: 5,
         items: [
           { name: "Prosciutto · Asparagus · Boursin" },
         ],
       },
       {
         heading: "Tea Sandwiches",
-        choiceNote: "$5 per person",
+        choiceNote: "$5 per serving",
+        pricePerPerson: 5,
         items: [
           { name: "Egg Salad · Microgreens" },
           { name: "Chicken Salad · Arugula" },
@@ -408,14 +450,16 @@ export const sampleMenus: SampleMenu[] = [
       },
       {
         heading: "Asian Crispy Wings",
-        choiceNote: "$5 per person",
+        choiceNote: "$5 per serving",
+        pricePerPerson: 5,
         items: [
           { name: "Gochujang Sauce · Mango Salsa · Bang Sauce" },
         ],
       },
       {
         heading: "Deviled Eggs",
-        choiceNote: "$3 per person",
+        choiceNote: "$3 per serving",
+        pricePerPerson: 3,
         items: [
           { name: "Egg Salad · Microgreens" },
         ],
@@ -435,6 +479,7 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Bruschetta",
         choiceNote: "Sm $45 · Lg $65",
+        platterPrices: { small: 45, large: 65 },
         items: [
           { name: "Toasted Walnut · Arugula · Blue Cheese · Crostini" },
           { name: "Tomato · Basil · Garlic · Crostini" },
@@ -443,8 +488,9 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Dip",
         choiceNote: "Sm $45 · Lg $65",
+        platterPrices: { small: 45, large: 65 },
         items: [
-          { name: "Goat Cheese Dip · Bacon Jam · Crostinis" },
+          { name: "Goat Cheese Dip · Bacon Jam · Crostini" },
           { name: "Buffalo Chicken Dip · Fresh Corn & Flour Tortilla Chips" },
           { name: "Jalapeño Artichoke Dip · Fresh Baguette" },
         ],
@@ -452,6 +498,7 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Meatballs",
         choiceNote: "Sm $75 · Lg $115",
+        platterPrices: { small: 75, large: 115 },
         items: [
           { name: "Italian Meatballs · Basil Marinara" },
           { name: "Swedish Meatballs · Creamy Mushroom Sauce" },
@@ -461,6 +508,7 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Flatbread",
         choiceNote: "Sm $45 · Lg $65",
+        platterPrices: { small: 45, large: 65 },
         items: [
           { name: "Pear · Blue Cheese · Balsamic Glaze · Arugula" },
           { name: "Pepperoni · Mozzarella · Herbs" },
@@ -470,6 +518,7 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Crudité",
         choiceNote: "Sm $35 · Lg $50",
+        platterPrices: { small: 35, large: 50 },
         items: [
           { name: "Fresh Assorted Vegetables · Hummus · Ranch · Aioli" },
         ],
@@ -477,6 +526,7 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Roasted Crudité Platter",
         choiceNote: "Sm $55 · Lg $90",
+        platterPrices: { small: 55, large: 90 },
         items: [
           { name: "Roasted Assorted Vegetables · Red Pepper Aioli · Basil Aioli · Chipotle Ranch" },
         ],
@@ -484,6 +534,7 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Mezze Platter",
         choiceNote: "Sm $45 · Lg $75",
+        platterPrices: { small: 45, large: 75 },
         items: [
           { name: "Tzatziki · Hummus · Spicy Hummus · Pita · Fresh Vegetables · Olive Tapenade" },
         ],
@@ -491,6 +542,7 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Charcuterie / Antipasti",
         choiceNote: "Sm $65 · Lg $100",
+        platterPrices: { small: 65, large: 100 },
         items: [
           { name: "Cured Meats · Olives · Pickled Veggies · Mustard Sauce · Fruit Spread · Grapes · Assorted Cheese" },
         ],
@@ -498,6 +550,7 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Brie & Pepper Jelly",
         choiceNote: "Sm $40 · Lg $60",
+        platterPrices: { small: 40, large: 60 },
         items: [
           { name: "Warm Brie · Pepper Jelly · Fresh Baguette" },
         ],
@@ -505,6 +558,7 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Brie en Croûte — Honey & Nuts",
         choiceNote: "Sm $50 · Lg $70",
+        platterPrices: { small: 50, large: 70 },
         items: [
           { name: "Brie wrapped in Puff Pastry · Toasted Nuts · Hot Honey" },
         ],
@@ -512,6 +566,7 @@ export const sampleMenus: SampleMenu[] = [
       {
         heading: "Fresh Fruit Platter",
         choiceNote: "Sm $60 · Lg $85",
+        platterPrices: { small: 60, large: 85 },
         items: [
           { name: "Variety of Seasonal Fruit" },
         ],
@@ -520,6 +575,7 @@ export const sampleMenus: SampleMenu[] = [
   },
   {
     slug: "green-salads",
+    platterServings: sideDishServings,
     title: "Green Salads",
     category: "Salads",
     pricePerPerson: 0,
@@ -534,51 +590,61 @@ export const sampleMenus: SampleMenu[] = [
             name: "Spinach Salad with Red Wine Vinaigrette",
             description: "spinach · fresh berries · red onion · fresh mushrooms · toasted walnuts · sweet red wine vinaigrette",
             addon: "Sm $40 · Md $80 · Lg $135",
+            platterPrices: { small: 40, medium: 80, large: 135 },
           },
           {
             name: "Caprese Salad",
             description: "basil · fresh sliced tomato · fresh mozzarella · balsamic glaze",
             addon: "Sm $60 · Md $100 · Lg $155",
+            platterPrices: { small: 60, medium: 100, large: 155 },
           },
           {
             name: "Asian Salad",
             description: "greens · cabbage · carrot · edamame · asian vinaigrette · crispy wonton strips",
             addon: "Sm $40 · Md $80 · Lg $135",
+            platterPrices: { small: 40, medium: 80, large: 135 },
           },
           {
             name: "Beet & Burrata Salad",
             description: "roasted beets · mixed greens · fresh burrata · toasted pecans · balsamic vinaigrette",
             addon: "Sm $50 · Md $90 · Lg $145",
+            platterPrices: { small: 50, medium: 90, large: 145 },
           },
           {
             name: "Spinach Salad with Bacon Vinaigrette",
             description: "spinach · fresh mushrooms · bacon pieces · candied walnuts · warm bacon vinaigrette",
             addon: "Sm $60 · Md $100 · Lg $155",
+            platterPrices: { small: 60, medium: 100, large: 155 },
           },
           {
             name: "Fiesta Garden Salad",
             description: "leaf lettuce · red peppers · yellow corn · black beans · olives · tortilla strips · chipotle ranch",
             addon: "Sm $40 · Md $80 · Lg $135",
+            platterPrices: { small: 40, medium: 80, large: 135 },
           },
           {
             name: "Tossed Wedge Salad",
             description: "iceberg wedge · tomato · blue cheese crumbles · bacon bits · focaccia croutons · blue cheese dressing",
             addon: "Sm $50 · Md $90 · Lg $145",
+            platterPrices: { small: 50, medium: 90, large: 145 },
           },
           {
             name: "Picnic Salad",
             description: "mixed greens · tomato · red onion · green peas · shredded cheddar · sunflower seeds · focaccia croutons · honey mustard",
             addon: "Sm $50 · Md $90 · Lg $145",
+            platterPrices: { small: 50, medium: 90, large: 145 },
           },
           {
             name: "Caesar Salad",
             description: "romaine · cherry tomato · focaccia croutons · parmesan cheese · caesar dressing",
             addon: "Sm $40 · Md $80 · Lg $135",
+            platterPrices: { small: 40, medium: 80, large: 135 },
           },
           {
             name: "Italian Chopped Salad",
             description: "chopped greens · peperoncini · artichoke hearts · olives · focaccia croutons · creamy italian dressing",
             addon: "Sm $40 · Md $80 · Lg $135",
+            platterPrices: { small: 40, medium: 80, large: 135 },
           },
         ],
       },
@@ -728,9 +794,9 @@ export const sampleMenus: SampleMenu[] = [
         heading: "Starch",
         choiceNote: "Choice of 1 — included",
         items: [
-          { name: "Penne Pasta with Parmesan Cream Sauce", addon: "Add Pesto or Spinach/Arugula +$1/pp" },
+          { name: "Penne Pasta with Parmesan Cream Sauce", addon: "Add pesto or spinach and arugula for $1 per person", optionalUpgrade: { label: "Add pesto or spinach and arugula", pricePerPerson: 1 } },
           { name: "Creamy Risotto" },
-          { name: "Herb Roasted Potato", addon: "Add Truffles & Arugula +$1/pp" },
+          { name: "Herb Roasted Potato", addon: "Add truffles and arugula for $1 per person", optionalUpgrade: { label: "Add truffles and arugula", pricePerPerson: 1 } },
           { name: "Garlic Mashed Potato" },
           { name: "Smashed Baby Potato with Herb Butter Sauce" },
           { name: "Scalloped Potatoes", addon: "+$1 / person" },
@@ -1005,7 +1071,7 @@ export const sampleMenus: SampleMenu[] = [
           { name: "Sausage" },
           { name: "Bacon" },
           { name: "Chorizo" },
-          { name: "Roasted Veggies", addon: "+$1 each" },
+          { name: "Roasted Veggies", addon: "+$1 each", upgradePerPerson: 1 },
         ],
       },
       {
@@ -1020,7 +1086,7 @@ export const sampleMenus: SampleMenu[] = [
         heading: "Add Hashbrowns?",
         choiceNote: "Choice of 1",
         items: [
-          { name: "Yes — add hashbrowns", addon: "+$1 each" },
+          { name: "Yes — add hashbrowns", addon: "+$1 each", upgradePerPerson: 1 },
           { name: "No thanks" },
         ],
       },
@@ -1038,8 +1104,8 @@ export const sampleMenus: SampleMenu[] = [
         choiceNote: "Choice of 1",
         items: [
           { name: "Casserole", addon: "$5 / person" },
-          { name: "Muffin Bites", addon: "$7 / person · 2 each" },
-          { name: "Mini Bites", addon: "$6 / person · 3 each" },
+          { name: "Muffin Bites", addon: "$7 / person · 2 each", baseRatePerPerson: 7 },
+          { name: "Mini Bites", addon: "$6 / person · 3 each", baseRatePerPerson: 6 },
         ],
       },
       {
@@ -1047,10 +1113,10 @@ export const sampleMenus: SampleMenu[] = [
         choiceNote: "Choice of 1",
         items: [
           { name: "Sausage & Cheddar" },
-          { name: "Bacon, Goat Cheese, Tomato & Chives", addon: "+$1 / person" },
+          { name: "Bacon, Goat Cheese, Tomato & Chives", addon: "+$1 / person", upgradePerPerson: 1 },
           { name: "Roasted Veggies & Swiss" },
           { name: "Chorizo, Queso Fresco & Roasted Peppers" },
-          { name: "Bacon, Gruyere & Caramelized Onion" },
+          { name: "Bacon, Gruyère & Caramelized Onion" },
           { name: "Green Chili" },
           { name: "Sausage, Hashbrown & Caramelized Onion" },
         ],
@@ -1065,6 +1131,7 @@ export const sampleMenus: SampleMenu[] = [
     pricePerPerson: 0,
     priceLabel: "Pricing varies by item",
     pricingType: "platter",
+    platterServings: sideDishServings,
     servingGuide: "Small 32 oz. Container (serves 10–15) · Medium 80 oz. Container (serves 25–30) · Large 160 oz. Container (serves 50–60)",
     sections: [
       {
@@ -1073,18 +1140,22 @@ export const sampleMenus: SampleMenu[] = [
           {
             name: "Fruit Salad",
             description: "Sm. $50 · Med. $85 · Lg. $140 · Fresh Seasonal Fruit & Berries",
+            platterPrices: { small: 50, medium: 85, large: 140 },
           },
           {
             name: "Fancy Fruit Salad",
             description: "Sm. $60 · Med. $95 · Lg. $150 · Fresh Seasonal Fruit & Berries · Sweet Cream Dressing",
+            platterPrices: { small: 60, medium: 95, large: 150 },
           },
           {
             name: "Assorted Fruit Platter",
             description: "Sm. $65 · Med. $95 · Lg. $150",
+            platterPrices: { small: 65, medium: 95, large: 150 },
           },
           {
             name: "Berry Platter",
             description: "Sm. $75 · Med. $110 · Lg. $160",
+            platterPrices: { small: 75, medium: 110, large: 160 },
           },
         ],
       },

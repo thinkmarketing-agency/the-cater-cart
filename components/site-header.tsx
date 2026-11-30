@@ -18,7 +18,7 @@ export function SiteHeader() {
   return (
     <header className="px-4 pt-4">
       <div className="mx-auto max-w-6xl rounded-[26px] border border-zinc-200/80 bg-white/95 shadow-2xl shadow-black/30 backdrop-blur">
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 md:flex md:justify-between md:gap-3 md:px-6">
+        <div className="flex items-center justify-between gap-2 px-3 py-3 md:gap-3 md:px-6">
           <Link
             href="/"
             aria-label="Cater Cart home"
@@ -38,7 +38,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((open) => !open)}
-            className={`inline-flex h-9 w-9 items-center justify-center justify-self-center rounded-full border text-sm transition md:hidden ${
+            className={`inline-flex h-9 w-9 items-center justify-center justify-self-center rounded-full border text-sm transition lg:hidden ${
               mobileMenuOpen
                 ? "border-black bg-black text-white"
                 : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-100"
@@ -52,7 +52,7 @@ export function SiteHeader() {
             </span>
           </button>
 
-          <nav className="hidden items-center gap-6 text-sm text-zinc-800 md:flex md:text-[1.6rem]">
+          <nav className="hidden items-center gap-6 text-sm text-zinc-800 lg:flex lg:text-[1.6rem]">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} className="hover:opacity-70">
                 {link.label}
@@ -63,7 +63,7 @@ export function SiteHeader() {
           <div className="justify-self-end">
             <Link
               href="/build-menu"
-              className="rounded-full bg-black px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition hover:opacity-90 sm:px-4 sm:text-[11px] md:text-sm"
+              className="block rounded-full bg-black px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-white transition hover:opacity-90 sm:px-4 sm:text-[11px] md:text-sm"
             >
               Build a Menu
             </Link>
@@ -72,7 +72,9 @@ export function SiteHeader() {
 
         <div
           id="mobile-site-menu"
-          className={`overflow-hidden transition-all duration-200 ease-out md:hidden ${
+          inert={!mobileMenuOpen}
+          aria-hidden={!mobileMenuOpen}
+          className={`overflow-hidden transition-all duration-200 ease-out lg:hidden ${
             mobileMenuOpen ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
           }`}
         >
