@@ -321,7 +321,9 @@ function AppetizerQuantity({ label, count, onChange }: { label: string; count: n
 }
 
 function cateringEmailLink(subject: string, body: string) {
-  return `mailto:thecatercart@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  // Mailto uses CRLF line endings in the encoded message body.
+  const mailBody = body.replace(/\r\n|\r|\n/g, "\r\n");
+  return `mailto:thecatercart@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
 }
 
 function EmailActions({ subject, body, label }: { subject: string; body: string; label: string }) {
@@ -374,7 +376,7 @@ export function MenuBuilderDemo({ menus }: Props) {
   const [openMenuSlug, setOpenMenuSlug] = useState<string | null>(null);
   const [workingSelections, setWorkingSelections] = useState<Record<string, SelectedMenu>>({});
   const [searchTerm, setSearchTerm] = useState("");
-  const [notes, setNotes] = useState("");
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
     let savedCount = "";
@@ -638,7 +640,7 @@ export function MenuBuilderDemo({ menus }: Props) {
     setOpenMenuSlug(null);
     setWorkingSelections({});
     setSearchTerm("");
-    setNotes("");
+    setMessage("");
   };
 
   const renderPlatter = (menu: SampleMenu, option: ReturnType<typeof platterOptionsFor>[number]) => {
@@ -813,28 +815,35 @@ export function MenuBuilderDemo({ menus }: Props) {
     guests ? `Guests: ${guests}` : "Guest count: To be confirmed",
     budgetTarget !== null ? `Target budget: ${currency.format(budgetTarget)}` : "",
   ].filter(Boolean).join("\n");
-  const requestBody = [
-    "Hi Cater Cart, I'd like a quote for this menu.",
-    eventDetails,
-    ...selectedMenuDetails.map(({ menu, selection }) => {
-      if (menu.pricingType === "platter") {
-        const platters = (selection.platterItems ?? []).map((item) =>
-          `• ${item.quantity} × ${item.size} ${item.itemName} — ${currency.format(platterPrice(menu, item) * item.quantity)}`);
-        return [displayTitle(menu), ...platters].join("\n");
-      }
+  const menuSummary = selectedMenuDetails.map(({ menu, selection }) => {
+    const name = displayTitle(menu);
+    if (menu.pricingType === "platter") {
+      const platters = (selection.platterItems ?? []).map((item) =>
+        `- ${item.quantity} × ${item.size} ${item.itemName} — ${currency.format(platterPrice(menu, item) * item.quantity)}`);
+      return [name, ...platters].join("\n");
+    }
 
-      const pricedByServing = menu.sections.some((section) => section.pricePerPerson);
-      const pricing = perPersonLines(menu, selection, guests).map(({ label, rate, count }) =>
-        `• ${label === displayTitle(menu) ? "" : `${label}: `}${currency.format(rate)}/${pricedByServing ? "serving" : "person"}${count ? ` × ${count} = ${currency.format(rate * count)}` : ""}`);
-      const choices = pricedByServing ? [] :
-        Object.entries(selection.sectionChoices ?? {}).flatMap(([section, items]) =>
-          items.length ? [`• ${section}: ${items.join(", ")}`] : []);
-      return [displayTitle(menu), ...pricing, ...choices].join("\n");
-    }),
-    `${needsGuests ? "Priced subtotal" : "Planning estimate"}: ${currency.format(estimatedTotal)}`,
-    notes.trim() ? `Notes: ${notes.trim()}` : "",
+    const pricedByServing = menu.sections.some((section) => section.pricePerPerson);
+    const pricing = perPersonLines(menu, selection, guests).flatMap(({ label, rate, count }) => {
+      const unit = pricedByServing ? "serving" : "person";
+      const price = `${currency.format(rate)}/${unit}`;
+      const amount = count === null ? `${price} (guest count pending)` : `${count} × ${price} = ${currency.format(rate * count)}`;
+      return pricedByServing ? [`- ${label}`, `  ${amount}`] : [`- ${amount}`];
+    });
+    const choices = pricedByServing ? [] :
+      Object.entries(selection.sectionChoices ?? {}).flatMap(([section, items]) =>
+        items.length ? [`- ${section === "Entree" ? "Entrée" : section}: ${items.join(", ")}`] : []);
+    return [name, ...pricing, ...choices].join("\n");
+  });
+
+  const requestBody = [
+    "Hi Cater Cart,",
+    message.trim() || "I'd like a quote for the menu below.",
+    ["--- MENU QUOTE REQUEST ---", eventDetails].join("\n"),
+    menuSummary.join("\n\n"),
+    `${needsGuests ? "Priced subtotal" : "Estimated food total"}: ${currency.format(estimatedTotal)}`,
     "Please confirm availability, portions, and final pricing.",
-  ].filter(Boolean).join("\n\n");
+  ].join("\n\n");
   const inquiryBody = [
     "Hi Cater Cart, I'd like help choosing a menu for my event.",
     guests || budgetTarget !== null ? eventDetails : "",
@@ -1488,16 +1497,21 @@ export function MenuBuilderDemo({ menus }: Props) {
           {selectedMenuDetails.length > 0 && (
             <div className="mt-5 space-y-3 border-t border-zinc-200 pt-4">
               <label className="block text-sm font-semibold">
-                Notes for Cater Cart (optional)
+                Message to Cater Cart (optional)
                 <textarea
-                  value={notes}
-                  onChange={(event) => setNotes(event.target.value)}
-                  rows={2}
-                  placeholder="Event date, venue, or dietary needs"
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
+                  rows={3}
+                  placeholder="Tell us about your event or ask a question."
+                  aria-describedby="quote-message-placement"
                   className="mt-1 block w-full rounded-xl border border-zinc-300 px-3 py-2 text-base font-normal"
                 />
               </label>
-              <p className="text-sm text-zinc-600">Cater Cart will confirm availability, portions, and final pricing with you.</p>
+              <p id="quote-message-placement" className="text-sm text-zinc-600">Your message goes above the menu summary in the email.</p>
+              <details className="rounded-xl border border-zinc-200">
+                <summary className="min-h-11 cursor-pointer px-3 py-3 text-sm font-semibold">Preview email</summary>
+                <pre className="whitespace-pre-wrap break-words border-t border-zinc-200 px-3 py-3 font-sans text-sm text-zinc-700">{requestBody}</pre>
+              </details>
               <EmailActions subject="Catering menu request" body={requestBody} label="Email menu for a quote" />
             </div>
           )}
